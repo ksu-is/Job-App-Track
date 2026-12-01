@@ -17,7 +17,7 @@ I’ll use the idea of giving each application a status and showing saved applic
 
 - [Check] Create the Flask app and verify the homepage loads locally.
 - [Check] Add the application form.
-- [ ] Process submissions and validate required fields.
+- [Check] Process submissions and validate required fields.
 - [ ] Save applications to CSV.
 - [ ] Display saved applications in a table.
 - [ ] Update and save application statuses.
