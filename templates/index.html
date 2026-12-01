@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job-App-Track</title>
+</head>
+<body>
+    <h1>Job-App-Track</h1>
+    <p>Keep track of your internship and job applications.</p>
+
+    <h2>Add an Application</h2>
+
+    <form method="post" action="/add">
+        <p>
+            <label for="company">Company</label><br>
+            <input type="text" id="company" name="company" required>
+        </p>
+
+        <p>
+            <label for="job_title">Job Title</label><br>
+            <input type="text" id="job_title" name="job_title" required>
+        </p>
+
+        <p>
+            <label for="deadline">Application Deadline</label><br>
+            <input type="date" id="deadline" name="deadline">
+        </p>
+
+        <p>
+            <label for="status">Status</label><br>
+            <select id="status" name="status">
+                <option>Interested</option>
+                <option>Applied</option>
+                <option>Interviewing</option>
+                <option>Offer</option>
+                <option>Closed</option>
+            </select>
+        </p>
+
+        <button type="submit">Add Application</button>
+    </form>
+</body>
+</html>
