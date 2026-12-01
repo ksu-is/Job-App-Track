@@ -12,3 +12,12 @@ I reviewed `build_applications_query()` in `app.py`. It builds a query that can 
 I opened the project in VS Code, and tried to run the code in a Python 3.14 updated environment but since I was missing certain needed installments as shown in "requirements txt," the run failed. The installation stopped with `Failed building wheel for lxml`. I then tried running `app.py` and got `ModuleNotFoundError: No module named 'flask'`. The app did not launch.
 **What I plan to use**  
 I’ll use the idea of giving each application a status and showing saved applications in one place. For the first version of Job-App-Track, I’ll use Python, Flask, and basic HTML to add applications, display them in a table, and save status updates to a CSV file.
+
+## Sprint 2 Progress
+
+- [Check] Create the Flask app and verify the homepage loads locally.
+- [ ] Add the application form.
+- [ ] Process submissions and validate required fields.
+- [ ] Save applications to CSV.
+- [ ] Display saved applications in a table.
+- [ ] Update and save application statuses.
