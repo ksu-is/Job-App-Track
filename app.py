@@ -11,9 +11,27 @@ CSV_FILE = Path(__file__).parent / "applications.csv"
 FIELD_NAMES = ["id", "company", "job_title", "deadline", "status"]
 
 
+def load_applications():
+    if not CSV_FILE.exists():
+        return []
+
+    with CSV_FILE.open("r", newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        return list(reader)
+
+
 @app.route("/")
 def home():
-    return render_template("index.html")
+    try:
+        applications = load_applications()
+    except (OSError, csv.Error, UnicodeError):
+        return render_template(
+            "index.html",
+            error="Saved applications could not be loaded.",
+            applications=[]
+        ), 500
+
+    return render_template("index.html", applications=applications)
 
 
 @app.route("/add", methods=["POST"])

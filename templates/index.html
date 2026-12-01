@@ -41,5 +41,31 @@
 
         <button type="submit">Add Application</button>
     </form>
+     <h2>Saved Applications</h2>
+
+    {% if applications %}
+        <table border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th scope="col">Company</th>
+                    <th scope="col">Job Title</th>
+                    <th scope="col">Deadline</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application in applications %}
+                    <tr>
+                        <td>{{ application.company }}</td>
+                        <td>{{ application.job_title }}</td>
+                        <td>{{ application.deadline or "Not provided" }}</td>
+                        <td>{{ application.status }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif not error %}
+        <p>No applications saved yet.</p>
+    {% endif %}
 </body>
 </html>

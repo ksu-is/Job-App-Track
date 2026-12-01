@@ -19,5 +19,5 @@ I’ll use the idea of giving each application a status and showing saved applic
 - [Check] Add the application form.
 - [Check] Process submissions and validate required fields.
 - [Check] Save applications to CSV.
-- [ ] Display saved applications in a table.
+- [Check] Display saved applications in a table.
 - [ ] Update and save application statuses.
