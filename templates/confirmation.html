@@ -2,21 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Application Details</title>
+    <title>Application Saved</title>
 </head>
 <body>
-    <h1>Application Received</h1>
-    <p>Your form was processed successfully.</p>
-
-    <p><strong>Company</strong> {{ application.company }}</p>
-    <p><strong>Job Title</strong> {{ application.job_title }}</p>
-    <p>
-        <strong>Deadline</strong>
-        {{ application.deadline or "Not provided" }}
-    </p>
-    <p><strong>Status</strong> {{ application.status }}</p>
-
-    <p>Saving applications will be added in the next stage.</p>
+    <h1>Application Saved</h1>
+    <p>Your application was saved successfully.</p>
     <a href="/">Return to the application form</a>
 </body>
 </html>
