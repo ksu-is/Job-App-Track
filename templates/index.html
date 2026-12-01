@@ -59,7 +59,24 @@
                         <td>{{ application.company }}</td>
                         <td>{{ application.job_title }}</td>
                         <td>{{ application.deadline or "Not provided" }}</td>
-                        <td>{{ application.status }}</td>
+                        <td>
+    <form method="post"
+          action="{{ url_for('update_status', application_id=application.id) }}">
+        <label for="status-{{ application.id }}">Status</label>
+
+        <select id="status-{{ application.id }}" name="status">
+            {% for status in
+                ["Interested", "Applied", "Interviewing", "Offer", "Closed"] %}
+                <option value="{{ status }}"
+                    {% if application.status == status %}selected{% endif %}>
+                    {{ status }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+</td>
                     </tr>
                 {% endfor %}
             </tbody>

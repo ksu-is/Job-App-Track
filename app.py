@@ -1,3 +1,6 @@
+import os
+import tempfile
+from threading import Lock
 import csv
 from pathlib import Path
 from uuid import uuid4
@@ -9,7 +12,7 @@ app = Flask(__name__)
 STATUSES = ["Interested", "Applied", "Interviewing", "Offer", "Closed"]
 CSV_FILE = Path(__file__).parent / "applications.csv"
 FIELD_NAMES = ["id", "company", "job_title", "deadline", "status"]
-
+DATA_LOCK = Lock()
 
 def load_applications():
     if not CSV_FILE.exists():
@@ -62,7 +65,7 @@ def add_application():
     }
 
     try:
-        with CSV_FILE.open("a+", newline="", encoding="utf-8") as file:
+        with DATA_LOCK, CSV_FILE.open("a+", newline="", encoding="utf-8") as file:
             file.seek(0, 2)
             writer = csv.DictWriter(file, fieldnames=FIELD_NAMES)
 
@@ -83,6 +86,53 @@ def add_application():
 def saved():
     return render_template("confirmation.html")
 
+@app.route("/update/<application_id>", methods=["POST"])
+def update_status(application_id):
+    status = request.form.get("status", "")
 
+    if status not in STATUSES:
+        return "Please select a valid application status.", 400
+
+    temporary_path = None
+
+    try:
+        with DATA_LOCK:
+            applications = load_applications()
+
+            application = next(
+                (
+                    item for item in applications
+                    if item["id"] == application_id
+                ),
+                None
+            )
+
+            if application is None:
+                return "Application could not be found.", 404
+
+            application["status"] = status
+
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                newline="",
+                encoding="utf-8",
+                dir=CSV_FILE.parent,
+                delete=False
+            ) as file:
+                temporary_path = Path(file.name)
+                writer = csv.DictWriter(file, fieldnames=FIELD_NAMES)
+                writer.writeheader()
+                writer.writerows(applications)
+
+            os.replace(temporary_path, CSV_FILE)
+
+    except (OSError, csv.Error, UnicodeError):
+        return "The status could not be saved. Please try again.", 500
+
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+
+    return redirect(url_for("home"))
 if __name__ == "__main__":
     app.run(debug=True)

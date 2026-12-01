@@ -20,4 +20,4 @@ I’ll use the idea of giving each application a status and showing saved applic
 - [Check] Process submissions and validate required fields.
 - [Check] Save applications to CSV.
 - [Check] Display saved applications in a table.
-- [ ] Update and save application statuses.
+- [Check] Update and save application statuses.
