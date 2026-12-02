@@ -42,6 +42,13 @@
         <button type="submit">Add Application</button>
     </form>
      <h2>Saved Applications</h2>
+      <form method="get" action="/">
+        <label for="search">Search by company or job title</label>
+        <input type="search" id="search" name="search"
+               value="{{ search or '' }}">
+        <button type="submit">Search</button>
+        <a href="/">Clear search</a>
+    </form>
 
     {% if applications %}
         <table border="1" cellpadding="8">
@@ -82,7 +89,11 @@
             </tbody>
         </table>
     {% elif not error %}
-        <p>No applications saved yet.</p>
+        {% if search %}
+            <p>No applications match your search.</p>
+        {% else %}
+            <p>No applications saved yet.</p>
+        {% endif %}
     {% endif %}
 </body>
 </html>

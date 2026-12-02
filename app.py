@@ -25,16 +25,32 @@ def load_applications():
 
 @app.route("/")
 def home():
+    search = request.args.get("search", "").strip()
+
     try:
         applications = load_applications()
     except (OSError, csv.Error, UnicodeError):
         return render_template(
             "index.html",
             error="Saved applications could not be loaded.",
-            applications=[]
+            applications=[],
+            search=search
         ), 500
 
-    return render_template("index.html", applications=applications)
+    if search:
+        search_text = search.casefold()
+        applications = [
+            application
+            for application in applications
+            if search_text in application["company"].casefold()
+            or search_text in application["job_title"].casefold()
+        ]
+
+    return render_template(
+        "index.html",
+        applications=applications,
+        search=search
+    )
 
 
 @app.route("/add", methods=["POST"])
@@ -47,13 +63,15 @@ def add_application():
     if not company or not job_title:
         return render_template(
             "index.html",
-            error="Please enter both a company and a job title."
+            error="Please enter both a company and a job title.",
+            search=search
         ), 400
 
     if status not in STATUSES:
         return render_template(
             "index.html",
-            error="Please select a valid application status."
+            error="Please select a valid application status.",
+            search=search
         ), 400
 
     application = {
@@ -76,7 +94,8 @@ def add_application():
     except OSError:
         return render_template(
             "index.html",
-            error="The application could not be saved. Please try again."
+            error="The application could not be saved. Please try again.",
+            search=search
         ), 500
 
     return redirect(url_for("saved"))
@@ -91,7 +110,11 @@ def update_status(application_id):
     status = request.form.get("status", "")
 
     if status not in STATUSES:
-        return "Please select a valid application status.", 400
+        return render_template(
+            "index.html",
+            error="Please select a valid application status.",
+            search=search
+        ), 400
 
     temporary_path = None
 
@@ -108,7 +131,11 @@ def update_status(application_id):
             )
 
             if application is None:
-                return "Application could not be found.", 404
+                return render_template(
+                    "index.html",
+                    error="Application could not be found.",
+                    search=search
+                ), 404
 
             application["status"] = status
 
@@ -127,7 +154,11 @@ def update_status(application_id):
             os.replace(temporary_path, CSV_FILE)
 
     except (OSError, csv.Error, UnicodeError):
-        return "The status could not be saved. Please try again.", 500
+        return render_template(
+            "index.html",
+            error="The status could not be saved. Please try again.",
+            search=search
+        ), 500
 
     finally:
         if temporary_path is not None and temporary_path.exists():
@@ -136,3 +167,4 @@ def update_status(application_id):
     return redirect(url_for("home"))
 if __name__ == "__main__":
     app.run(debug=True)
+    

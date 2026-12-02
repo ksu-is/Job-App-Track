@@ -21,3 +21,12 @@ I’ll use the idea of giving each application a status and showing saved applic
 - [Check] Save applications to CSV.
 - [Check] Display saved applications in a table.
 - [Check] Update and save application statuses.
+
+## Sprint 3 Progress
+
+- [Check] Add and test search by company or job title.
+- [ ] Add status filtering.
+- [ ] Add application deletion.
+- [ ] Improve the page layout.
+- [ ] Test the updated app.
+- [ ] Create and upload the project introduction slide.
