@@ -43,11 +43,28 @@
     </form>
      <h2>Saved Applications</h2>
       <form method="get" action="/">
-        <label for="search">Search by company or job title</label>
-        <input type="search" id="search" name="search"
-               value="{{ search or '' }}">
-        <button type="submit">Search</button>
-        <a href="/">Clear search</a>
+        <p>
+            <label for="search">Search by company or job title</label>
+            <input type="search" id="search" name="search"
+                   value="{{ search or '' }}">
+        </p>
+
+        <p>
+            <label for="status_filter">Filter by status</label>
+            <select id="status_filter" name="status">
+                <option value="">All statuses</option>
+
+                {% for status in statuses %}
+                    <option value="{{ status }}"
+                        {% if selected_status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <button type="submit">Search and Filter</button>
+        <a href="/">Clear search and filters</a>
     </form>
 
     {% if applications %}
@@ -89,8 +106,8 @@
             </tbody>
         </table>
     {% elif not error %}
-        {% if search %}
-            <p>No applications match your search.</p>
+        {% if search or selected_status %}
+            <p>No applications match your search or status filter.</p>
         {% else %}
             <p>No applications saved yet.</p>
         {% endif %}

@@ -26,6 +26,10 @@ def load_applications():
 @app.route("/")
 def home():
     search = request.args.get("search", "").strip()
+    selected_status = request.args.get("status", "")
+
+    if selected_status and selected_status not in STATUSES:
+        return "Please select a valid application status.", 400
 
     try:
         applications = load_applications()
@@ -34,7 +38,9 @@ def home():
             "index.html",
             error="Saved applications could not be loaded.",
             applications=[],
-            search=search
+            search=search,
+            selected_status=selected_status,
+            statuses=STATUSES
         ), 500
 
     if search:
@@ -46,10 +52,19 @@ def home():
             or search_text in application["job_title"].casefold()
         ]
 
+    if selected_status:
+        applications = [
+            application
+            for application in applications
+            if application["status"] == selected_status
+        ]
+
     return render_template(
         "index.html",
         applications=applications,
-        search=search
+        search=search,
+        selected_status=selected_status,
+        statuses=STATUSES
     )
 
 
@@ -167,4 +182,3 @@ def update_status(application_id):
     return redirect(url_for("home"))
 if __name__ == "__main__":
     app.run(debug=True)
-    
