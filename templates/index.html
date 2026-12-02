@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta charset="UTF-8">
     <title>Job-App-Track</title>
 </head>
 <body>
+    <main>
     <h1>Job-App-Track</h1>
     <p>Keep track of your internship and job applications.</p>
 
@@ -68,7 +71,8 @@
     </form>
 
     {% if applications %}
-        <table border="1" cellpadding="8">
+        <div class="table-container">
+<table>
             <thead>
                 <tr>
                     <th scope="col">Company</th>
@@ -117,6 +121,7 @@
                     </tr>
                 {% endfor %}
             </tbody>
+            </div>
         </table>
     {% elif not error %}
         {% if search or selected_status %}
@@ -125,5 +130,6 @@
             <p>No applications saved yet.</p>
         {% endif %}
     {% endif %}
+    </main>
 </body>
 </html>

@@ -1,0 +1,155 @@
+body {
+    margin: 0;
+    padding: 32px;
+    background: #f2f5f9;
+    color: #243247;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #172b4d12;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #173b70;
+}
+
+h2 {
+    margin-top: 32px;
+    color: #173b70;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select,
+button {
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #a8b5c5;
+    border-radius: 6px;
+    font: inherit;
+}
+
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    max-width: 420px;
+}
+
+input[type="search"] {
+    width: 100%;
+    max-width: 360px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+button {
+    background: #204f91;
+    border-color: #204f91;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #173b70;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #b76a00;
+    outline-offset: 3px;
+}
+
+a {
+    color: #204f91;
+}
+
+form > a {
+    display: inline-block;
+    margin-left: 12px;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px;
+    border: 1px solid #d5dde7;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #173b70;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #f3f6fa;
+}
+
+td form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+td button {
+    white-space: nowrap;
+}
+
+form[action^="/delete/"] button {
+    background: #a52834;
+    border-color: #a52834;
+}
+
+form[action^="/delete/"] button:hover {
+    background: #7d1e28;
+}
+
+p[role="alert"] {
+    padding: 12px;
+    background: #fff0f0;
+    color: #92232e;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    input[type="search"] {
+        display: block;
+        margin-top: 8px;
+    }
+}
