@@ -26,7 +26,7 @@ I’ll use the idea of giving each application a status and showing saved applic
 
 - [Check] Add and test search by company or job title.
 - [Check] Add status filtering.
-- [ ] Add application deletion.
+- [Check] Add application deletion.
 - [ ] Improve the page layout.
 - [ ] Test the updated app.
 - [ ] Create and upload the project introduction slide.

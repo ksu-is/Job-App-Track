@@ -21,8 +21,49 @@ def load_applications():
     with CSV_FILE.open("r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         return list(reader)
+    def save_applications(applications):
+     temporary_path = None
 
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            newline="",
+            encoding="utf-8",
+            dir=CSV_FILE.parent,
+            delete=False
+        ) as file:
+            temporary_path = Path(file.name)
+            writer = csv.DictWriter(file, fieldnames=FIELD_NAMES)
+            writer.writeheader()
+            writer.writerows(applications)
 
+        os.replace(temporary_path, CSV_FILE)
+
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+
+def save_applications(applications):
+    temporary_path = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            newline="",
+            encoding="utf-8",
+            dir=CSV_FILE.parent,
+            delete=False
+        ) as file:
+            temporary_path = Path(file.name)
+            writer = csv.DictWriter(file, fieldnames=FIELD_NAMES)
+            writer.writeheader()
+            writer.writerows(applications)
+
+        os.replace(temporary_path, CSV_FILE)
+
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
 @app.route("/")
 def home():
     search = request.args.get("search", "").strip()
@@ -125,13 +166,7 @@ def update_status(application_id):
     status = request.form.get("status", "")
 
     if status not in STATUSES:
-        return render_template(
-            "index.html",
-            error="Please select a valid application status.",
-            search=search
-        ), 400
-
-    temporary_path = None
+        return "Please select a valid application status.", 400
 
     try:
         with DATA_LOCK:
@@ -146,38 +181,37 @@ def update_status(application_id):
             )
 
             if application is None:
-                return render_template(
-                    "index.html",
-                    error="Application could not be found.",
-                    search=search
-                ), 404
+                return "Application could not be found.", 404
 
             application["status"] = status
-
-            with tempfile.NamedTemporaryFile(
-                mode="w",
-                newline="",
-                encoding="utf-8",
-                dir=CSV_FILE.parent,
-                delete=False
-            ) as file:
-                temporary_path = Path(file.name)
-                writer = csv.DictWriter(file, fieldnames=FIELD_NAMES)
-                writer.writeheader()
-                writer.writerows(applications)
-
-            os.replace(temporary_path, CSV_FILE)
+            save_applications(applications)
 
     except (OSError, csv.Error, UnicodeError):
-        return render_template(
-            "index.html",
-            error="The status could not be saved. Please try again.",
-            search=search
-        ), 500
+        return "The status could not be saved. Please try again.", 500
 
-    finally:
-        if temporary_path is not None and temporary_path.exists():
-            temporary_path.unlink()
+    return redirect(url_for("home"))
+@app.route("/delete/<application_id>", methods=["POST"])
+def delete_application(application_id):
+    if request.form.get("confirm_delete") != "yes":
+        return "Please confirm that you want to delete this application.", 400
+
+    try:
+        with DATA_LOCK:
+            applications = load_applications()
+
+            remaining_applications = [
+                application
+                for application in applications
+                if application["id"] != application_id
+            ]
+
+            if len(remaining_applications) == len(applications):
+                return "Application could not be found.", 404
+
+            save_applications(remaining_applications)
+
+    except (OSError, csv.Error, UnicodeError):
+        return "The application could not be deleted. Please try again.", 500
 
     return redirect(url_for("home"))
 if __name__ == "__main__":

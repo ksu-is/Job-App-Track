@@ -75,6 +75,7 @@
                     <th scope="col">Job Title</th>
                     <th scope="col">Deadline</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Delete Application</th>
                 </tr>
             </thead>
             <tbody>
@@ -99,6 +100,18 @@
         </select>
 
         <button type="submit">Update</button>
+    </form>
+</td>
+<td>
+    <form method="post"
+          action="{{ url_for('delete_application', application_id=application.id) }}">
+        <label>
+            <input type="checkbox" name="confirm_delete"
+                   value="yes" required>
+            Delete permanently
+        </label>
+
+        <button type="submit">Delete</button>
     </form>
 </td>
                     </tr>
