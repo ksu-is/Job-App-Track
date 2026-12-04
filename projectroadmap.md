@@ -29,4 +29,4 @@ I’ll use the idea of giving each application a status and showing saved applic
 - [Check] Add application deletion.
 - [Check] Improve the page layout.
 - [Check] Test the updated app.
-- [ ] Create and upload the project introduction slide.
+- [Check] Create and upload the project introduction slide.
